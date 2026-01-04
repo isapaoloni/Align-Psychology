@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Isabella Paoloni · Psicología Clínica Integrativa</title>
+  <meta name="description" content="Atención psicológica para adultos. Psicoterapia individual con enfoque integrativo: ansiedad, estrés, depresión, trauma relacional, vínculos y procesos de cambio." />
+
+  <meta property="og:title" content="Isabella Paoloni · Psicología Clínica Integrativa" />
+  <meta property="og:description" content="Atención psicológica para adultos · Sesiones individuales · Online / CDMX" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg: #fbfaf8;
+      --card: rgba(255,255,255,.90);
+      --text: rgba(15,23,42,.92);
+      --muted: rgba(15,23,42,.64);
+      --line: rgba(15,23,42,.12);
+
+      /* Color accents */
+      --accent:  #d8cbe6; /* lavender */
+      --accent2: #bcd7dd; /* powder blue */
+      --accent3: #ffd6a5; /* peach */
+      --accent4: #a7f3d0; /* mint */
+      --accent5: #fbcfe8; /* pink */
+      --accent6: #93c5fd; /* sky */
+
+      --radius: 20px;
+      --max: 940px;
+      --shadow: 0 18px 50px rgba(15,23,42,.10);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 14% 10%, rgba(216,203,230,.28), transparent 62%),
+        radial-gradient(900px 520px at 86% 14%, rgba(188,215,221,.28), transparent 62%),
+        radial-gradient(900px 520px at 18% 92%, rgba(167,243,208,.18), transparent 60%),
+        radial-gradient(900px 520px at 88% 92%, rgba(251,207,232,.16), transparent 60%),
+        radial-gradient(900px 520px at 55% -10%, rgba(255,214,165,.14), transparent 62%),
+        linear-gradient(180deg, #fff 0%, var(--bg) 58%, #fff 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    p{margin:0 0 12px}
+
+    .wrap{width:min(var(--max), 92vw); margin:0 auto;}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:60;
+      backdrop-filter: blur(14px);
+      background: rgba(251,250,248,.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 220px;
+    }
+
+    .logoMark{
+      width:34px; height:34px; border-radius: 12px;
+      background:
+        conic-gradient(from 210deg,
+          rgba(216,203,230,.95),
+          rgba(147,197,253,.85),
+          rgba(251,207,232,.80),
+          rgba(167,243,208,.80),
+          rgba(255,214,165,.85),
+          rgba(216,203,230,.95)
+        );
+      border: 1px solid rgba(15,23,42,.10);
+      box-shadow: 0 12px 30px rgba(15,23,42,.08);
+      position:relative;
+      overflow:hidden;
+    }
+    .logoMark:after{
+      content:"";
+      position:absolute; inset:-40% -40% auto auto;
+      width:120%; height:120%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.70), transparent 58%);
+      transform: rotate(10deg);
+      opacity:.7;
+    }
+
+    .brandText{display:flex; flex-direction:column; gap:2px;}
+    .brandText strong{font-weight:850; letter-spacing:-0.01em; line-height:1.05;}
+    .brandText span{font-size:12px; color:var(--muted)}
+
+    nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; align-items:center;}
+    .navLink{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:13px;
+      color:var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: .15s ease;
+    }
+    .navLink svg{opacity:.85}
+    .navLink:hover{color:var(--text); background: rgba(15,23,42,.05)}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.88);
+      font-weight: 780;
+      font-size: 13px;
+      box-shadow: 0 10px 26px rgba(15,23,42,.06);
+      white-space:nowrap;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .btn:hover{background:#fff; transform: translateY(-1px)}
+    .btn svg{opacity:.92}
+
+    .btn.primary{
+      border-color: rgba(216,203,230,.55);
+      background: linear-gradient(135deg,
+        rgba(216,203,230,.56),
+        rgba(188,215,221,.44),
+        rgba(167,243,208,.26),
+        rgba(251,207,232,.22)
+      );
+      box-shadow: 0 18px 42px rgba(216,203,230,.16);
+    }
+
+    /* Main */
+    main{padding: 42px 0 28px}
+
+    .hero{padding: 14px 0 18px; position:relative;}
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset: -28px -22px auto auto;
+      width: 260px; height: 260px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,214,165,.40), transparent 62%),
+                  radial-gradient(circle at 70% 60%, rgba(147,197,253,.28), transparent 58%);
+      filter: blur(2px);
+      opacity:.75;
+      pointer-events:none;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      inset: auto auto -54px -46px;
+      width: 320px; height: 320px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, rgba(167,243,208,.28), transparent 62%),
+                  radial-gradient(circle at 70% 55%, rgba(251,207,232,.22), transparent 60%);
+      opacity:.7;
+      pointer-events:none;
+    }
+
+    .topline{
+      display:flex; flex-direction:column; gap:8px;
+      margin-bottom: 12px;
+    }
+
+    .nameRow{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+    }
+
+    .grad{
+      background: linear-gradient(90deg, var(--accent), var(--accent6), var(--accent5));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color: transparent;
+    }
+
+    .roleRow{color: var(--muted); font-size: 13px; font-weight: 600;}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border: 1px solid rgba(15,23,42,.10);
+      background: linear-gradient(135deg,
+        rgba(255,255,255,.92),
+        rgba(216,203,230,.18),
+        rgba(188,215,221,.16),
+        rgba(167,243,208,.14),
+        rgba(251,207,232,.12)
+      );
+      padding: 8px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    h1{
+      margin: 10px 0 10px;
+      font-size: clamp(30px, 4.4vw, 50px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .lead{color:var(--muted); font-size: 16px; line-height:1.65; max-width: 72ch;}
+
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px;}
+
+    /* Sections */
+    section{padding: 18px 0;}
+
+    .card{
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(520px 220px at 10% 10%, rgba(216,203,230,.18), transparent 62%),
+        radial-gradient(520px 220px at 90% 0%, rgba(188,215,221,.16), transparent 62%),
+        radial-gradient(520px 220px at 30% 100%, rgba(167,243,208,.12), transparent 62%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .cardInner{position:relative; padding: 18px;}
+
+    .sectionHead{
+      display:flex; align-items:flex-start; gap:12px;
+      margin-bottom: 10px;
+    }
+
+    .iconBubble{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      border: 1px solid rgba(15,23,42,.10);
+      background: linear-gradient(135deg, rgba(216,203,230,.34), rgba(147,197,253,.22), rgba(251,207,232,.20), rgba(167,243,208,.18));
+      box-shadow: 0 12px 26px rgba(15,23,42,.06);
+      flex: 0 0 auto;
+    }
+
+    .sectionHead h2{margin:0; font-size: 18px; letter-spacing:-0.01em;}
+
+    .divider{height:1px; background: var(--line); margin: 12px 0;}
+
+    .note{color: var(--muted); font-size: 12.8px; line-height:1.6;}
+
+    /* CTA */
+    .ctaRow{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    .ctaRow .meta{color: var(--muted); font-size: 13.2px; line-height:1.55;}
+
+    /* Footer */
+    footer{padding: 24px 0 62px; color: var(--muted);}
+    .foot{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center;}
+
+    /* Bottom bar (mobile) */
+    .bottomBar{display:none;}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      nav{display:none;}
+
+      .bottomBar{
+        display:flex;
+        position:fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(var(--max), 92vw);
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,.86);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        padding: 8px;
+        gap:8px;
+        z-index:80;
+      }
+      .bottomBar a{
+        flex: 1;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        color: var(--muted);
+        font-size: 12.5px;
+        padding: 10px 12px;
+        border-radius: 999px;
+      }
+      .bottomBar a:hover{background: rgba(15,23,42,.05); color: var(--text)}
+      .bottomBar a.primary{
+        color: var(--text);
+        font-weight: 850;
+        border: 1px solid rgba(216,203,230,.55);
+        background: linear-gradient(135deg, rgba(216,203,230,.48), rgba(188,215,221,.36), rgba(167,243,208,.22), rgba(251,207,232,.18));
+      }
+    }
+
+    @media (max-width: 520px){
+      .btn{width:100%;}
+      .actions{flex-direction:column}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <div class="logoMark" aria-hidden="true"></div>
+          <div class="brandText">
+            <strong>Isabella Paoloni</strong>
+            <span>Psicología Clínica Integrativa</span>
+          </div>
+        </a>
+
+        <nav aria-label="Secciones">
+          <a class="navLink" href="#terapia">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V6l-8-4-8 4v6c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            Terapia
+          </a>
+          <a class="navLink" href="#enfoque-terapeutico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12c3-6 13-6 16 0-3 6-13 6-16 0Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Enfoque
+          </a>
+          <a class="navLink" href="#sobre-mi">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 13a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Sobre mí
+          </a>
+          <a class="navLink" href="#agendar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Agendar
+          </a>
+        </nav>
+
+        <a class="btn primary" href="https://calendly.com/isapaoloni/your-session" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Agendar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="wrap">
+
+      <section class="hero" aria-label="Inicio">
+        <div class="topline">
+          <div class="nameRow"><span class="grad">Isabella Paoloni</span></div>
+          <div class="roleRow">Psicología Clínica Integrativa</div>
+          <div class="pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l1.8 5.6H19l-4.6 3.3L16.2 17 12 13.9 7.8 17l1.8-6.1L5 7.6h5.2L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            Atención psicológica para adultos · Sesiones individuales
+          </div>
+        </div>
+
+        <h1><span class="grad">Psicoterapia</span> individual para adultos</h1>
+
+        <p class="lead" id="terapia">
+          Ofrezco <strong>terapia psicológica individual para adultos</strong> que atraviesan <strong>ansiedad</strong>, <strong>estrés</strong>, <strong>depresión</strong>, <strong>trauma relacional</strong>, <strong>dificultades vinculares</strong>, <strong>crisis personales</strong> o <strong>procesos de cambio importantes</strong>.
+        </p>
+
+        <p class="lead" style="margin-top:8px;">
+          Trabajo con personas que buscan <strong>un acompañamiento psicológico serio, profesional y bien sostenido</strong>, y que desean comprenderse mejor, regular sus emociones y generar <strong>cambios reales y duraderos</strong> en su vida.
+          La terapia es un espacio clínico <strong>confidencial</strong>, enfocado en la persona, donde se trabaja con profundidad emocional y claridad desde la primera sesión.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="https://calendly.com/isapaoloni/your-session" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Agendar sesión
+          </a>
+          <a class="btn" href="#enfoque-terapeutico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Ver enfoque
+          </a>
+        </div>
+      </section>
+
+      <section id="enfoque-terapeutico" aria-label="Enfoque terapéutico">
+        <div class="card">
+          <div class="cardInner">
+            <div class="sectionHead">
+              <div class="iconBubble" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12c3-6 13-6 16 0-3 6-13 6-16 0Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <h2>Enfoque terapéutico</h2>
+                <div class="note">Integrativo, personalizado y orientado a resultados</div>
+              </div>
+            </div>
+
+            <p class="lead" style="font-size:15.5px;">
+              Mi enfoque es <strong>integrativo</strong>, lo que permite adaptar el proceso a cada persona y a su momento vital.
+              Integro <strong>escucha clínica</strong>, <strong>trabajo emocional</strong> y <strong>reflexión terapéutica</strong>, cuidando el ritmo, la seguridad y la continuidad del tratamiento.
+            </p>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <p class="lead" style="font-size:15.5px;">
+              Cada proceso es <strong>personalizado</strong>.
+              Las metas terapéuticas se construyen en conjunto y se revisan de forma constante, favoreciendo un trabajo <strong>claro, estructurado y orientado a resultados</strong>, sin soluciones rápidas ni enfoques rígidos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre-mi" aria-label="Sobre mí">
+        <div class="card">
+          <div class="cardInner">
+            <div class="sectionHead">
+              <div class="iconBubble" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M12 13a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <h2>Sobre mí</h2>
+                <div class="note">Formación avanzada · Enfoque integrativo</div>
+              </div>
+            </div>
+
+            <p class="lead" style="font-size:15.5px;">
+              Soy <strong>psicóloga clínica en formación avanzada</strong>, con enfoque integrativo. Licenciatura en <strong>Psicología</strong> por <strong>San Diego State University</strong> y Maestría en <strong>Psicología Clínica</strong> con especialidad en <strong>Psicología Integral</strong> por la <strong>Universidad Iberoamericana (CDMX)</strong>.
+            </p>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <p class="lead" style="font-size:15.5px;">
+              Mi trabajo se centra en <strong>ansiedad</strong>, <strong>trauma relacional</strong>, <strong>vínculos</strong> y procesos de <strong>autoconocimiento</strong>. Concibo la psicoterapia como una herramienta clínica fundamental para desarrollar mayor claridad emocional, estabilidad interna y una vida más alineada con los propios valores y necesidades.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="agendar" aria-label="Agenda tu sesión">
+        <div class="card">
+          <div class="cardInner">
+            <div class="sectionHead">
+              <div class="iconBubble" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <h2>Agenda tu sesión</h2>
+                <div class="note">Online / CDMX · Sesiones individuales</div>
+              </div>
+            </div>
+
+            <div class="ctaRow">
+              <div class="meta">
+                <strong>Terapia individual para adultos (online / CDMX)</strong><br />
+                Sesiones personalizadas · Atención profesional · Espacio confidencial
+              </div>
+
+              <a class="btn primary" href="https://calendly.com/isapaoloni/your-session" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Agendar en Calendly
+              </a>
+            </div>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <div class="note">👉 https://calendly.com/isapaoloni/your-session</div>
+
+            <p class="note" style="margin-top:10px;">
+              Nota: esta página no sustituye atención de emergencia. Si estás en riesgo inmediato, busca ayuda local urgente.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="note">© <span id="year"></span> Isabella Paoloni · Psicología Clínica Integrativa</div>
+        <a class="btn" href="#agendar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Agendar
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile quick nav -->
+  <div class="bottomBar" aria-label="Navegación rápida">
+    <a href="#terapia">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V6l-8-4-8 4v6c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      Terapia
+    </a>
+    <a href="#sobre-mi">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 13a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Sobre mí
+    </a>
+    <a class="primary" href="https://calendly.com/isapaoloni/your-session" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 8h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Agendar
+    </a>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
